@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Desculpa, Beatriz ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#080808;
+overflow-x:hidden;
+color:white;
+min-height:100vh;
+}
+
+.background{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-2;
+background:
+radial-gradient(circle at top left,#ff005560,transparent 30%),
+radial-gradient(circle at bottom right,#ff006660,transparent 30%),
+#080808;
+}
+
+.particles{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+color:#ff0055;
+animation:float 8s linear infinite;
+opacity:.4;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0);
+}
+100%{
+transform:translateY(-100px) scale(1.2);
+}
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:50px 20px;
+text-align:center;
+}
+
+h1{
+font-size:4rem;
+margin-top:40px;
+color:#ff2d75;
+text-shadow:
+0 0 10px #ff2d75,
+0 0 20px #ff2d75,
+0 0 40px #ff2d75;
+}
+
+.subtitle{
+margin-top:20px;
+font-size:1.3rem;
+color:#ddd;
+min-height:60px;
+}
+
+.card{
+margin-top:50px;
+padding:35px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,0,100,.3);
+border-radius:25px;
+box-shadow:
+0 0 25px rgba(255,0,100,.2);
+}
+
+.message{
+font-size:1.15rem;
+line-height:2;
+text-align:left;
+color:#f2f2f2;
+display:none;
+}
+
+.btn{
+margin-top:30px;
+padding:15px 35px;
+font-size:1.1rem;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+font-weight:bold;
+}
+
+.open{
+background:#ff0055;
+color:white;
+box-shadow:0 0 20px #ff0055;
+}
+
+.open:hover{
+transform:scale(1.08);
+}
+
+.forgive{
+display:none;
+background:#ff4081;
+color:white;
+box-shadow:0 0 25px #ff4081;
+}
+
+.forgive:hover{
+transform:scale(1.1);
+}
+
+.counter{
+margin-top:40px;
+font-size:1.2rem;
+color:#ff7aa8;
+}
+
+.final{
+display:none;
+margin-top:40px;
+font-size:2rem;
+font-weight:bold;
+color:#ff7aa8;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.05);
+}
+}
+
+.music{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#ff0055;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:25px;
+cursor:pointer;
+box-shadow:0 0 20px #ff0055;
+}
+
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+<h1>Beatriz ❤️</h1>
+
+<p class="subtitle" id="typing"></p>
+
+
+
+<div class="card">
+
+<button class="btn open" onclick="openLetter()">
+💌 Abrir Carta
+</button>
+
+<div class="message" id="message">
+
+<p>
+Oii mvd❤️
+</p>
+
+<br>
+
+<p>
+Não sabia como me redimir, então fiz esse site, sei que não sou o ultimo romantico, mas eu tento ser.
+</p>
+
+<br>
+
+<p>
+Sei que errei bb, quero respeitar seu espaço, mas odeio você longe de mim, você é meu tudo
+</p>
+
+<br>
+
+<p>
+Acordar sem o seu "bom dia" faz com que meu dia sejá pécimo!
+</p>
+
+<br>
+
+<p>
+Peço desculpas por te deixar triste mvddd
+</p>
+
+<br>
+
+<p>
+
+</p>
+
+<br>
+
+<p>
+❤️ Você significa tudo para mim. ❤️
+</p>
+
+</div>
+
+<button class="btn forgive" id="forgiveBtn" onclick="forgive()">
+🥺 Me Perdoa?
+</button>
+
+<div class="final" id="final">
+❤️ Obrigado bebe! se clicou aqui me liga pfv❤️
+</div>
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music" onclick="toggleMusic()">
+🎵
+</div>
+
+<script>
+
+const text =
+"Eu preparei algo especial porque você merece mais do que um simples pedido de desculpas... ❤️";
+
+let i = 0;
+
+function typing(){
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typing,50);
+}
+}
+
+typing();
+
+function openLetter(){
+
+document.querySelector(".open").style.display="none";
+
+document.getElementById("message").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("forgiveBtn").style.display="inline-block";
+},500);
+
+}
+
+function forgive(){
+
+document.getElementById("final").style.display="block";
+
+for(let i=0;i<80;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="-50px";
+heart.style.fontSize=(Math.random()*25+15)+"px";
+
+heart.style.animation=
+`fall ${Math.random()*4+3}s linear forwards`;
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+
+}
+
+}
+
+const style=document.createElement("style");
+
+style.innerHTML=`
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+`;
+
+document.head.appendChild(style);
+
+function createHearts(){
+
+const particles=document.getElementById("particles");
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=
+(Math.random()*20+10)+"px";
+
+heart.style.animationDuration=
+(Math.random()*6+4)+"s";
+
+particles.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+},300);
+
+}
+
+createHearts();
+
+function toggleMusic(){
+
+const music=document.getElementById("music");
+
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+
+}
+
+const startDate = new Date("2025-01-01");
+
+const today = new Date();
+
+const diff = Math.floor(
+(today - startDate)/(1000*60*60*24)
+);
+
+document.getElementById("days").innerHTML =
+diff + " dias ❤️";
+
+</script>
+
+</body>
+</html>
